@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -417,6 +418,14 @@ std::string serializeLogTags(const std::map<std::string, std::string>& tags);
  * Escapes the payload to a JSON string and writes the output to the destination buffer.
  */
 void escapeMessageJsonString(absl::string_view payload, spdlog::memory_buf_t& dest);
+
+/**
+ * Parses a log level name. Accepts the spdlog level names (trace, debug, info, warning, error,
+ * critical, off) and "warn" as an alias for "warning". The match is case sensitive.
+ *
+ * @return the level, or std::nullopt if the name is not a valid level.
+ */
+std::optional<spdlog::level::level_enum> parseLogLevel(absl::string_view name);
 
 } // namespace Utility
 

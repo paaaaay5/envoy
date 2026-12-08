@@ -23,24 +23,12 @@ namespace Envoy {
 
 absl::StatusOr<spdlog::level::level_enum>
 OptionsImplBase::parseAndValidateLogLevel(absl::string_view log_level) {
-  if (log_level == "warn") {
-    return spdlog::level::level_enum::warn;
-  }
-
-  size_t level_to_use = std::numeric_limits<size_t>::max();
-  for (size_t i = 0; i < ARRAY_SIZE(spdlog::level::level_string_views); i++) {
-    spdlog::string_view_t spd_log_level = spdlog::level::level_string_views[i];
-    if (log_level == absl::string_view(spd_log_level.data(), spd_log_level.size())) {
-      level_to_use = i;
-      break;
-    }
-  }
-
-  if (level_to_use == std::numeric_limits<size_t>::max()) {
+  const std::optional<spdlog::level::level_enum> level = Logger::Utility::parseLogLevel(log_level);
+  if (!level.has_value()) {
     return absl::InvalidArgumentError(
         fmt::format("error: invalid log level specified '{}'", log_level));
   }
-  return static_cast<spdlog::level::level_enum>(level_to_use);
+  return *level;
 }
 
 absl::Status OptionsImplBase::setLogLevel(absl::string_view log_level) {

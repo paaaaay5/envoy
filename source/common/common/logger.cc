@@ -391,6 +391,19 @@ void escapeMessageJsonString(absl::string_view payload, spdlog::memory_buf_t& de
   dest.append(escaped.data(), escaped.data() + escaped.size());
 }
 
+std::optional<spdlog::level::level_enum> parseLogLevel(absl::string_view name) {
+  if (name == "warn") {
+    return spdlog::level::warn;
+  }
+  for (size_t i = 0; i < ARRAY_SIZE(spdlog::level::level_string_views); i++) {
+    const spdlog::string_view_t level_name = spdlog::level::level_string_views[i];
+    if (name == absl::string_view(level_name.data(), level_name.size())) {
+      return static_cast<spdlog::level::level_enum>(i);
+    }
+  }
+  return std::nullopt;
+}
+
 } // namespace Utility
 
 namespace CustomFlagFormatter {

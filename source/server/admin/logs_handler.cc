@@ -15,22 +15,7 @@
 namespace Envoy {
 namespace Server {
 
-namespace {
-// Build the level string to level enum map.
-absl::flat_hash_map<absl::string_view, spdlog::level::level_enum> buildLevelMap() {
-  absl::flat_hash_map<absl::string_view, spdlog::level::level_enum> levels;
-
-  uint32_t i = 0;
-  for (absl::string_view level_string : LogsHandler::levelStrings()) {
-    levels[level_string] = static_cast<spdlog::level::level_enum>(i++);
-  }
-
-  return levels;
-}
-} // namespace
-
-LogsHandler::LogsHandler(Server::Instance& server)
-    : HandlerContextBase(server), log_levels_(buildLevelMap()) {}
+LogsHandler::LogsHandler(Server::Instance& server) : HandlerContextBase(server) {}
 
 std::vector<absl::string_view> LogsHandler::levelStrings() {
   std::vector<absl::string_view> strings;

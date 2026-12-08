@@ -48,17 +48,14 @@ private:
   absl::Status changeLogLevelsForComponentLoggers(
       const absl::flat_hash_map<absl::string_view, spdlog::level::level_enum>& changes);
 
-  inline absl::StatusOr<spdlog::level::level_enum> parseLogLevel(absl::string_view level_string) {
-    auto level_it = log_levels_.find(level_string);
-    if (level_it == log_levels_.end()) {
+  static absl::StatusOr<spdlog::level::level_enum> parseLogLevel(absl::string_view level_string) {
+    const std::optional<spdlog::level::level_enum> level =
+        Logger::Utility::parseLogLevel(level_string);
+    if (!level.has_value()) {
       return absl::InvalidArgumentError("unknown logger level");
     }
-    return level_it->second;
+    return *level;
   }
-
-  // Maps level string to level enum.
-  using StringViewLevelMap = absl::flat_hash_map<absl::string_view, spdlog::level::level_enum>;
-  const StringViewLevelMap log_levels_;
 };
 
 } // namespace Server

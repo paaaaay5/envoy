@@ -487,6 +487,22 @@ TEST(LoggerUtilityTest, TestSerializeLogTags) {
                                                       {"ke\"y4", "va\"lue4"}}));
 }
 
+TEST(LoggerUtilityTest, ParseLogLevel) {
+  EXPECT_EQ(spdlog::level::trace, Utility::parseLogLevel("trace"));
+  EXPECT_EQ(spdlog::level::debug, Utility::parseLogLevel("debug"));
+  EXPECT_EQ(spdlog::level::info, Utility::parseLogLevel("info"));
+  EXPECT_EQ(spdlog::level::warn, Utility::parseLogLevel("warning"));
+  EXPECT_EQ(spdlog::level::warn, Utility::parseLogLevel("warn"));
+  EXPECT_EQ(spdlog::level::err, Utility::parseLogLevel("error"));
+  EXPECT_EQ(spdlog::level::critical, Utility::parseLogLevel("critical"));
+  EXPECT_EQ(spdlog::level::off, Utility::parseLogLevel("off"));
+
+  EXPECT_EQ(std::nullopt, Utility::parseLogLevel(""));
+  EXPECT_EQ(std::nullopt, Utility::parseLogLevel("err"));
+  EXPECT_EQ(std::nullopt, Utility::parseLogLevel("WARN"));
+  EXPECT_EQ(std::nullopt, Utility::parseLogLevel("verbose"));
+}
+
 class ClassForTaggedLog : public Envoy::Logger::Loggable<Envoy::Logger::Id::filter> {
 public:
   ClassForTaggedLog() {
